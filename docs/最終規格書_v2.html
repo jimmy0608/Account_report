@@ -1,0 +1,3092 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>最終規格書_v2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%93%98-%E5%B0%8F%E4%BC%81%E6%A5%AD%E7%B0%A1%E6%98%93%E5%B8%B3%E5%8B%99%E5%A0%B1%E8%A1%A8%E5%B7%A5%E5%85%B7--%E6%9C%80%E7%B5%82%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%A0%BC%E6%9B%B8">📘 小企業簡易帳務報表工具 — 最終設計規格書</h1>
+<blockquote>
+<p><strong>版本</strong>：v2.0（最終版）<br>
+<strong>日期</strong>：2026/02/28<br>
+<strong>專案代號</strong>：AccountingBook<br>
+<strong>技術棧</strong>：Python + openpyxl（純 Excel 介面，無 GUI）</p>
+</blockquote>
+<hr>
+<h2 id="%E4%B8%80%E5%B0%88%E6%A1%88%E6%A6%82%E8%BF%B0">一、專案概述</h2>
+<h3 id="11-%E7%9B%AE%E6%A8%99">1.1 目標</h3>
+<p>開發一套<strong>以 Excel 為唯一操作介面</strong>的帳務報表產生工具。<br>
+使用者只需維護 Excel 檔案，按下按鈕即可自動產出完整報表。</p>
+<p><strong>系統不是 ERP，也不是總帳系統</strong>，而是一個：</p>
+<blockquote>
+<p><strong>Excel → Python 處理 → Excel</strong> 的自動化工具</p>
+</blockquote>
+<h3 id="12-%E4%BD%BF%E7%94%A8%E5%B0%8D%E8%B1%A1">1.2 使用對象</h3>
+<ul>
+<li>小企業帳務人員</li>
+<li>帳務內容單純</li>
+<li>使用者主要使用 Excel，資訊能力有限</li>
+<li>單一電腦、單人操作</li>
+</ul>
+<h3 id="13-%E8%A8%AD%E8%A8%88%E5%8E%9F%E5%89%87">1.3 設計原則</h3>
+<table>
+<thead>
+<tr>
+<th>原則</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全 Excel 介面</strong></td>
+<td>使用者只碰 Excel，不需要操作任何程式視窗</td>
+</tr>
+<tr>
+<td><strong>一鍵產出</strong></td>
+<td>在 Excel 中按 ActiveX 按鈕即可觸發所有處理</td>
+</tr>
+<tr>
+<td><strong>設定即 Excel</strong></td>
+<td>科目主檔、對照表、期初餘額全部用 Excel 工作表維護</td>
+</tr>
+<tr>
+<td><strong>錯誤可理解</strong></td>
+<td>錯誤清單用中文列出位置與原因，使用者可自行修正</td>
+</tr>
+<tr>
+<td><strong>回 Excel 改</strong></td>
+<td>有問題就回 Excel 改，改完再按一次按鈕重新跑</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-%E7%B3%BB%E7%B5%B1%E6%95%B4%E9%AB%94%E6%9E%B6%E6%A7%8B">1.4 系統整體架構</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+  subgraph USER["👤 使用者操作"]
+    direction TB
+    A["📄 日記帳 Excel\n（帳務資料.xlsx）"]
+    B["📄 設定檔 Excel\n（系統設定檔.xlsx）"]
+    BTN["🔘 按下 Excel 按鈕\n『產生報表』"]
+  end
+
+  subgraph ENGINE["⚙️ Python 處理引擎\n（使用者不需接觸）"]
+    direction TB
+    P1["讀取日記帳"]
+    P2["讀取設定檔"]
+    P3["資料檢查"]
+    P4["科目對照"]
+    P5["傳票分組 & 借貸平衡"]
+    P6["產生分類帳"]
+    P7["計算科目餘額"]
+    P8["產生資產負債表"]
+    P9["產生損益表"]
+    P10["產生錯誤清單"]
+  end
+
+  subgraph OUTPUT["📊 輸出結果"]
+    OUT["📄 公司報表產出檔.xlsx\n• INDEX\n• 日記帳整理\n• 合併分類帳\n• 科目餘額表\n• 資產負債表\n• 損益表\n• 錯誤清單"]
+  end
+
+  A --> BTN
+  B --> BTN
+  BTN --> P1
+  BTN --> P2
+  P1 --> P3
+  P2 --> P4
+  P3 --> P5
+  P4 --> P5
+  P5 --> P6
+  P6 --> P7
+  P7 --> P8
+  P7 --> P9
+  P5 --> P10
+  P8 --> OUT
+  P9 --> OUT
+  P6 --> OUT
+  P10 --> OUT
+
+  style USER fill:#E3F2FD,stroke:#1565C0
+  style ENGINE fill:#FFF8E1,stroke:#F57F17
+  style OUTPUT fill:#E8F5E9,stroke:#2E7D32
+</div></code></pre>
+<hr>
+<h2 id="%E4%BA%8C%E6%8A%80%E8%A1%93%E6%9E%B6%E6%A7%8B">二、技術架構</h2>
+<h3 id="21-%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B">2.1 技術選型</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>技術</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>語言</td>
+<td><strong>Python 3.12</strong></td>
+<td>語法簡潔、openpyxl 套件成熟</td>
+</tr>
+<tr>
+<td>Excel 讀寫</td>
+<td><strong>openpyxl</strong></td>
+<td>支援 xlsx 讀寫、樣式、超連結、凍結窗格</td>
+</tr>
+<tr>
+<td>部署</td>
+<td><strong>PyInstaller</strong> 打包 exe</td>
+<td>按鈕呼叫 exe，不需安裝 Python</td>
+</tr>
+<tr>
+<td>Excel 按鈕</td>
+<td><strong>ActiveX Button + VBA Shell</strong></td>
+<td>在 Excel 中按鈕觸發 exe 執行</td>
+</tr>
+<tr>
+<td>資料庫</td>
+<td><strong>不使用</strong></td>
+<td>全部 Excel 進出，不需要 SQLite</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-python-%E5%A5%97%E4%BB%B6%E6%B8%85%E5%96%AE">2.2 Python 套件清單</h3>
+<pre class="hljs"><code><div>openpyxl            # Excel xlsx 讀寫（核心）
+pyinstaller         # 打包為 exe（開發用）
+</div></code></pre>
+<blockquote>
+<p>⚠️ 不使用 SQLite、不使用 GUI 框架、不使用 pandas（保持最簡）</p>
+</blockquote>
+<h3 id="23-%E6%AA%94%E6%A1%88%E7%B5%90%E6%A7%8B">2.3 檔案結構</h3>
+<pre class="hljs"><code><div>會計帳作業/
+├── 帳務資料.xlsx                ← 【使用者維護】日記帳（含 ActiveX 按鈕）
+├── 系統設定檔.xlsx           ← 【使用者維護】設定檔（科目主檔、對照表、期初餘額）
+├── 公司報表產出檔.xlsx         ← 【程式產出】報表結果
+│
+├── AccountingBook.exe           ← Python 打包的執行檔（使用者不需接觸）
+│
+└── src/                         ← 原始碼（開發用）
+    ├── main.py                  ← 程式進入點
+    ├── config.py                ← 路徑與設定
+    ├── reader/
+    │   ├── __init__.py
+    │   ├── journal_reader.py    ← 讀取日記帳 Excel
+    │   └── config_reader.py     ← 讀取設定檔 Excel
+    ├── processor/
+    │   ├── __init__.py
+    │   ├── validator.py         ← 資料檢查（日期、金額、科目）
+    │   ├── voucher_grouper.py   ← 傳票分組
+    │   ├── account_mapper.py    ← 科目對照與標準化
+    │   ├── ledger_builder.py    ← 分類帳產生
+    │   └── balance_calc.py      ← 科目餘額計算
+    ├── report/
+    │   ├── __init__.py
+    │   ├── index_sheet.py       ← INDEX 工作表
+    │   ├── journal_sheet.py     ← 日記帳整理工作表
+    │   ├── ledger_sheet.py      ← 合併分類帳工作表
+    │   ├── balance_sheet.py     ← 科目餘額表 &amp; 資產負債表
+    │   ├── income_sheet.py      ← 損益表
+    │   └── error_sheet.py       ← 錯誤清單工作表
+    └── utils/
+        ├── __init__.py
+        ├── date_utils.py        ← 民國年日期轉換
+        ├── number_utils.py      ← 金額格式化
+        └── account_parser.py    ← 科目代碼解析
+</div></code></pre>
+<hr>
+<h2 id="%E4%B8%89%E8%BC%B8%E5%85%A5%E6%AA%94%E6%A1%88%E8%A6%8F%E6%A0%BC">三、輸入檔案規格</h2>
+<h3 id="31-excel-%E6%AA%94%E6%A1%88-%C3%97-%E5%B7%A5%E4%BD%9C%E8%A1%A8%E5%85%A8%E8%A6%BD%E5%9C%96">3.1 Excel 檔案 × 工作表全覽圖</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+  subgraph INPUT["📥 輸入檔（使用者維護）"]
+    direction TB
+    subgraph FILE1["帳務資料.xlsx"]
+      direction TB
+      S1A["📋 日記帳\nA/C/E/F/H/J/L 欄\n~232 列資料"]
+      S1B["🔘 操作面板\nActiveX 按鈕 × 2\n執行狀態區"]
+    end
+    subgraph FILE2["系統設定檔.xlsx"]
+      direction TB
+      S2A["📂 科目主檔\nA-E 欄 × ~30 筆"]
+      S2B["📂 科目對照表\nA-C 欄 × 自訂筆數"]
+      S2C["📂 期初餘額\nA-D 欄 × ~30 筆"]
+    end
+  end
+
+  subgraph OUTPUT["📤 輸出檔（程式產出）"]
+    direction TB
+    subgraph FILE3["公司報表產出檔.xlsx"]
+      direction TB
+      S3A["🔍 INDEX\nA-I 欄（科目索引+超連結）"]
+      S3B["📋 日記帳整理\nA-I 欄（標準化日記帳）"]
+      S3C["📖 合併分類帳\nA-G 欄（垂直排列）"]
+      S3D["📊 科目餘額表\nA-J 欄（期初/本期/期末）"]
+      S3E["🏦 資產負債表\nA-D 欄（左右並列）"]
+      S3F["💰 損益表\nA-B 欄（項目+金額）"]
+      S3G["⚠️ 錯誤清單\nA-H 欄（錯誤明細）"]
+    end
+  end
+
+  FILE1 --> FILE3
+  FILE2 --> FILE3
+
+  style INPUT fill:#E3F2FD,stroke:#1565C0
+  style OUTPUT fill:#E8F5E9,stroke:#2E7D32
+</div></code></pre>
+<h4 id="excel-%E6%AA%94%E6%A1%88-%C3%97-%E5%B7%A5%E4%BD%9C%E8%A1%A8%E4%B8%80%E8%A6%BD%E8%A1%A8">Excel 檔案 × 工作表一覽表</h4>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>Excel 檔</th>
+<th>工作表名稱</th>
+<th>欄數</th>
+<th>預估列數</th>
+<th>列印方向</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 輸入</td>
+<td><code>帳務資料.xlsx</code></td>
+<td><strong>日記帳</strong></td>
+<td>12 (A-L)</td>
+<td>~232+</td>
+<td>—</td>
+<td>帳務資料主體</td>
+</tr>
+<tr>
+<td>📥 輸入</td>
+<td><code>帳務資料.xlsx</code></td>
+<td><strong>操作面板</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>ActiveX 按鈕、執行狀態</td>
+</tr>
+<tr>
+<td>📥 輸入</td>
+<td><code>系統設定檔.xlsx</code></td>
+<td><strong>科目主檔</strong></td>
+<td>5 (A-E)</td>
+<td>~30</td>
+<td>—</td>
+<td>會計科目定義</td>
+</tr>
+<tr>
+<td>📥 輸入</td>
+<td><code>系統設定檔.xlsx</code></td>
+<td><strong>科目對照表</strong></td>
+<td>3 (A-C)</td>
+<td>自訂</td>
+<td>—</td>
+<td>別名→標準科目</td>
+</tr>
+<tr>
+<td>📥 輸入</td>
+<td><code>系統設定檔.xlsx</code></td>
+<td><strong>期初餘額</strong></td>
+<td>4 (A-D)</td>
+<td>~30</td>
+<td>—</td>
+<td>各科目結轉餘額</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>INDEX</strong></td>
+<td>9 (A-I)</td>
+<td>~35</td>
+<td>橫向</td>
+<td>科目索引（含超連結）</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>日記帳整理</strong></td>
+<td>9 (A-I)</td>
+<td>~232+</td>
+<td>橫向</td>
+<td>標準化後的日記帳</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>合併分類帳</strong></td>
+<td>7 (A-G)</td>
+<td>~300+</td>
+<td>橫向</td>
+<td>所有科目明細垂直排列</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>科目餘額表</strong></td>
+<td>10 (A-J)</td>
+<td>~40</td>
+<td>橫向</td>
+<td>期初+本期=期末</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>資產負債表</strong></td>
+<td>4 (A-D)</td>
+<td>~30</td>
+<td>直向</td>
+<td>資產 vs 負債+權益</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>損益表</strong></td>
+<td>2 (A-B)</td>
+<td>~25</td>
+<td>直向</td>
+<td>收入-費用=淨利</td>
+</tr>
+<tr>
+<td>📤 輸出</td>
+<td><code>公司報表產出檔.xlsx</code></td>
+<td><strong>錯誤清單</strong></td>
+<td>8 (A-H)</td>
+<td>依情況</td>
+<td>橫向</td>
+<td>匯入檢查問題</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-%E6%AA%94%E6%A1%88%E7%B8%BD%E8%A6%BD">3.2 檔案總覽</h3>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>維護者</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>帳務資料.xlsx</code></td>
+<td><strong>使用者</strong></td>
+<td>日記帳資料 + 操作按鈕</td>
+</tr>
+<tr>
+<td><code>系統設定檔.xlsx</code></td>
+<td><strong>使用者</strong></td>
+<td>科目主檔、科目對照表、期初餘額</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="33-%E5%85%AC%E5%8F%B8%E5%A0%B1%E8%A1%A8xlsx%E6%97%A5%E8%A8%98%E5%B8%B3">3.3 帳務資料.xlsx（日記帳）</h3>
+<h4 id="%E5%B7%A5%E4%BD%9C%E8%A1%A8%E6%97%A5%E8%A8%98%E5%B8%B3">工作表：<code>日記帳</code></h4>
+<p>前 4 列為標題區（程式跳過）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱（如「景麗企業股份有限公司」）→ 程式讀取作為報表標題</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>「日記帳」標題文字</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>期間資訊（如「114年1月1日 至 114年12月31日」）→ 程式讀取</td>
+</tr>
+<tr>
+<td>第 4 列</td>
+<td>欄位標題列</td>
+</tr>
+<tr>
+<td>第 5 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<h4 id="%E8%B3%87%E6%96%99%E6%AC%84%E4%BD%8D%E5%B0%8D%E6%87%89">資料欄位對應</h4>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>日期</td>
+<td>交易日期（民國年格式：<code>114/01/31</code>）</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>傳票號碼</td>
+<td>可為空（選填）</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>借方科目</td>
+<td>格式：<code>代碼+名稱</code>（如 <code>8110薪資支出</code>）</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>貸方科目</td>
+<td>格式同上（如 <code>1111現金</code>）</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>摘要</td>
+<td>交易說明</td>
+</tr>
+<tr>
+<td><strong>J</strong></td>
+<td>借方金額</td>
+<td>數字</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>貸方金額</td>
+<td>數字</td>
+</tr>
+</tbody>
+</table>
+<h4 id="%E5%82%B3%E7%A5%A8%E7%B5%90%E6%A7%8B%E7%AF%84%E4%BE%8B">傳票結構範例</h4>
+<pre class="hljs"><code><div>    A         C         E              F         H         J          L
+┌─────────┬────────┬──────────────┬─────────┬────────┬──────────┬──────────┐
+│114/01/31│        │ 8110薪資支出 │         │ 1月薪  │ 200,000  │          │ ← 借方
+│         │        │              │1111現金  │        │          │ 200,000  │ ← 貸方
+├─────────┼────────┼──────────────┼─────────┼────────┼──────────┼──────────┤
+│114/07/31│        │ 8110薪資支出 │         │ 7月薪  │ 230,000  │          │ ← 借方
+│         │        │              │1111現金  │        │          │ 226,713  │ ← 貸方1
+│         │        │              │2124應付稅款│扣繳稅款│         │   3,287  │ ← 貸方2
+└─────────┴────────┴──────────────┴─────────┴────────┴──────────┴──────────┘
+</div></code></pre>
+<h4 id="%E8%AE%80%E5%8F%96%E8%A6%8F%E5%89%87">讀取規則</h4>
+<ol>
+<li><strong>日期繼承</strong>：若某列 A 欄無日期，沿用上一列的日期</li>
+<li><strong>科目判斷</strong>：
+<ul>
+<li>E 欄有值 → 借方分錄</li>
+<li>F 欄有值 → 貸方分錄</li>
+<li>E、F 同時有值 → 以 J/L 金額判斷借貸方</li>
+</ul>
+</li>
+<li><strong>空白列跳過</strong>：E、F、J、L 全部為空則略過</li>
+<li><strong>傳票分組</strong>：有日期的列視為新傳票開始，無日期的列歸入前一張傳票</li>
+</ol>
+<h4 id="%E5%B7%A5%E4%BD%9C%E8%A1%A8%E6%93%8D%E4%BD%9C%E9%9D%A2%E6%9D%BF%E6%96%B0%E5%A2%9E%E5%90%AB%E6%8C%89%E9%88%95">工作表：<code>操作面板</code>（新增，含按鈕）</h4>
+<p>在 <code>帳務資料.xlsx</code> 中新增一個工作表 <code>操作面板</code>，放置 ActiveX 按鈕：</p>
+<pre class="hljs"><code><div>┌─ 操作面板 ──────────────────────────────────────────────────────┐
+│                                                                  │
+│   景麗企業股份有限公司 — 帳務報表工具                             │
+│                                                                  │
+│   📂 設定檔路徑：系統設定檔.xlsx                              │
+│   📂 輸出檔路徑：公司報表產出檔.xlsx                            │
+│                                                                  │
+│   ┌─────────────────────┐                                        │
+│   │  🔘 產生報表         │  ← ActiveX Button                    │
+│   │  （點擊後自動執行）   │     呼叫 AccountingBook.exe          │
+│   └─────────────────────┘                                        │
+│                                                                  │
+│   ┌─────────────────────┐                                        │
+│   │  🔘 開啟輸出報表     │  ← ActiveX Button                    │
+│   │  （開啟 OUTPUT.xlsx） │     開啟結果檔案                     │
+│   └─────────────────────┘                                        │
+│                                                                  │
+│   執行狀態：                                                     │
+│   ┌─────────────────────────────────────────┐                    │
+│   │ （程式執行後自動回寫狀態到此區域）        │                    │
+│   │ ✅ 2026/02/28 14:30 執行成功              │                   │
+│   │ 　 匯入 230 筆，錯誤 0 筆                │                    │
+│   │ 　 已產生 OUTPUT 報表                     │                   │
+│   └─────────────────────────────────────────┘                    │
+│                                                                  │
+└──────────────────────────────────────────────────────────────────┘
+</div></code></pre>
+<h4 id="vba-%E6%8C%89%E9%88%95%E7%A8%8B%E5%BC%8F%E7%A2%BC%E5%B5%8C%E5%85%A5-excel">VBA 按鈕程式碼（嵌入 Excel）</h4>
+<pre class="hljs"><code><div>' ===== 按鈕1：產生報表 =====
+Private Sub btn產生報表_Click()
+    Dim exePath As String
+    Dim inputFile As String
+    Dim configFile As String
+    
+    exePath = ThisWorkbook.Path &amp; &quot;\AccountingBook.exe&quot;
+    inputFile = ThisWorkbook.FullName
+    configFile = ThisWorkbook.Path &amp; &quot;\系統設定檔.xlsx&quot;
+    
+    ' 檢查檔案是否存在
+    If Dir(exePath) = &quot;&quot; Then
+        MsgBox &quot;找不到 AccountingBook.exe，請確認程式檔案存在。&quot;, vbExclamation
+        Exit Sub
+    End If
+    
+    ' 執行 Python exe
+    Shell &quot;&quot;&quot;&quot; &amp; exePath &amp; &quot;&quot;&quot; &quot;&quot;&quot; &amp; inputFile &amp; &quot;&quot;&quot; &quot;&quot;&quot; &amp; configFile &amp; &quot;&quot;&quot;&quot;, vbNormalFocus
+    
+    ' 更新狀態
+    Sheets(&quot;操作面板&quot;).Range(&quot;B12&quot;).Value = &quot;⏳ 處理中... &quot; &amp; Format(Now, &quot;yyyy/mm/dd hh:nn&quot;)
+End Sub
+
+' ===== 按鈕2：開啟輸出報表 =====
+Private Sub btn開啟報表_Click()
+    Dim outputFile As String
+    outputFile = ThisWorkbook.Path &amp; &quot;\公司報表產出檔.xlsx&quot;
+    
+    If Dir(outputFile) = &quot;&quot; Then
+        MsgBox &quot;找不到輸出檔案，請先執行『產生報表』。&quot;, vbExclamation
+        Exit Sub
+    End If
+    
+    Workbooks.Open outputFile
+End Sub
+</div></code></pre>
+<hr>
+<h3 id="34-systemconfigxlsx%E8%A8%AD%E5%AE%9A%E6%AA%94">3.4 系統設定檔.xlsx（設定檔）</h3>
+<p>使用者透過此 Excel 維護所有系統設定，包含 3 個工作表：</p>
+<h4 id="%E5%B7%A5%E4%BD%9C%E8%A1%A8%E2%91%A0%E7%A7%91%E7%9B%AE%E4%B8%BB%E6%AA%94">工作表①：<code>科目主檔</code></h4>
+<p>定義所有正式使用的會計科目。</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>欄位名稱</th>
+<th>必填</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>科目代碼</td>
+<td>✅</td>
+<td>如 <code>1111</code>、<code>8110</code>、<code>1199A</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>科目名稱</td>
+<td>✅</td>
+<td>如 <code>現金</code>、<code>薪資支出</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td>類別</td>
+<td>✅</td>
+<td>五種：<code>資產</code>/<code>負債</code>/<code>權益</code>/<code>收入</code>/<code>費用</code></td>
+</tr>
+<tr>
+<td>D</td>
+<td>正常餘額</td>
+<td></td>
+<td><code>借</code>/<code>貸</code>（可空白，程式會依代碼前綴自動判斷）</td>
+</tr>
+<tr>
+<td>E</td>
+<td>報表排序</td>
+<td></td>
+<td>數字，控制報表中的顯示順序</td>
+</tr>
+</tbody>
+</table>
+<p>範例：</p>
+<table>
+<thead>
+<tr>
+<th>科目代碼</th>
+<th>科目名稱</th>
+<th>類別</th>
+<th>正常餘額</th>
+<th>排序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1111</td>
+<td>現金</td>
+<td>資產</td>
+<td>借</td>
+<td>10</td>
+</tr>
+<tr>
+<td>111200</td>
+<td>銀行存款</td>
+<td>資產</td>
+<td>借</td>
+<td>20</td>
+</tr>
+<tr>
+<td>1141</td>
+<td>預付費用</td>
+<td>資產</td>
+<td>借</td>
+<td>30</td>
+</tr>
+<tr>
+<td>1199A</td>
+<td>進項稅額</td>
+<td>資產</td>
+<td>借</td>
+<td>40</td>
+</tr>
+<tr>
+<td>2124</td>
+<td>應付稅款</td>
+<td>負債</td>
+<td>貸</td>
+<td>100</td>
+</tr>
+<tr>
+<td>3110</td>
+<td>股本</td>
+<td>權益</td>
+<td>貸</td>
+<td>200</td>
+</tr>
+<tr>
+<td>4600</td>
+<td>佣金收入</td>
+<td>收入</td>
+<td>貸</td>
+<td>300</td>
+</tr>
+<tr>
+<td>8110</td>
+<td>薪資支出</td>
+<td>費用</td>
+<td>借</td>
+<td>400</td>
+</tr>
+<tr>
+<td>8111</td>
+<td>租金支出</td>
+<td>費用</td>
+<td>借</td>
+<td>410</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<h4 id="%E5%B7%A5%E4%BD%9C%E8%A1%A8%E2%91%A1%E7%A7%91%E7%9B%AE%E5%B0%8D%E7%85%A7%E8%A1%A8">工作表②：<code>科目對照表</code></h4>
+<p>用途：當日記帳中科目寫法不一致時，自動對應到標準科目。</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>欄位名稱</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>原始科目名稱</td>
+<td>日記帳中可能出現的各種寫法</td>
+</tr>
+<tr>
+<td>B</td>
+<td>標準科目代碼</td>
+<td>對應到科目主檔的代碼</td>
+</tr>
+<tr>
+<td>C</td>
+<td>標準科目名稱</td>
+<td>（輔助說明用，程式不讀取）</td>
+</tr>
+</tbody>
+</table>
+<p>範例：</p>
+<table>
+<thead>
+<tr>
+<th>原始科目名稱</th>
+<th>標準科目代碼</th>
+<th>標準科目名稱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>薪資</td>
+<td>8110</td>
+<td>薪資支出</td>
+</tr>
+<tr>
+<td>薪水</td>
+<td>8110</td>
+<td>薪資支出</td>
+</tr>
+<tr>
+<td>員工薪資</td>
+<td>8110</td>
+<td>薪資支出</td>
+</tr>
+<tr>
+<td>現金</td>
+<td>1111</td>
+<td>現金</td>
+</tr>
+<tr>
+<td>銀行</td>
+<td>111200</td>
+<td>銀行存款</td>
+</tr>
+<tr>
+<td>郵電</td>
+<td>8115</td>
+<td>郵電費</td>
+</tr>
+<tr>
+<td>電話費</td>
+<td>8115</td>
+<td>郵電費</td>
+</tr>
+<tr>
+<td>水電費</td>
+<td>8118</td>
+<td>水電瓦斯費</td>
+</tr>
+<tr>
+<td>交通費</td>
+<td>813202</td>
+<td>交通費</td>
+</tr>
+<tr>
+<td>計程車資</td>
+<td>813202</td>
+<td>交通費</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 此表讓使用者可以用自己習慣的名稱輸入日記帳，系統自動轉換</p>
+</blockquote>
+<h4 id="%E5%B7%A5%E4%BD%9C%E8%A1%A8%E2%91%A2%E6%9C%9F%E5%88%9D%E9%A4%98%E9%A1%8D">工作表③：<code>期初餘額</code></h4>
+<p>用途：設定各科目的期初（結轉）餘額，用於計算期末餘額。</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>欄位名稱</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>科目代碼</td>
+<td>對應科目主檔</td>
+</tr>
+<tr>
+<td>B</td>
+<td>科目名稱</td>
+<td>（輔助說明用）</td>
+</tr>
+<tr>
+<td>C</td>
+<td>期初餘額</td>
+<td>金額（正數）</td>
+</tr>
+<tr>
+<td>D</td>
+<td>借貸方向</td>
+<td><code>借</code> 或 <code>貸</code></td>
+</tr>
+</tbody>
+</table>
+<p>範例：</p>
+<table>
+<thead>
+<tr>
+<th>科目代碼</th>
+<th>科目名稱</th>
+<th>期初餘額</th>
+<th>借貸方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1111</td>
+<td>現金</td>
+<td>1,798,457</td>
+<td>借</td>
+</tr>
+<tr>
+<td>111200</td>
+<td>銀行存款</td>
+<td>31,357,211</td>
+<td>借</td>
+</tr>
+<tr>
+<td>1141</td>
+<td>預付費用</td>
+<td>243</td>
+<td>借</td>
+</tr>
+<tr>
+<td>1431</td>
+<td>房屋及建築</td>
+<td>1,100,000</td>
+<td>借</td>
+</tr>
+<tr>
+<td>1432</td>
+<td>累計折舊-房屋及建築</td>
+<td>702,777</td>
+<td>貸</td>
+</tr>
+<tr>
+<td>3110</td>
+<td>股本</td>
+<td>5,000,000</td>
+<td>貸</td>
+</tr>
+<tr>
+<td>4600</td>
+<td>佣金收入</td>
+<td>19,971,898</td>
+<td>貸</td>
+</tr>
+<tr>
+<td>8111</td>
+<td>租金支出</td>
+<td>120,000</td>
+<td>借</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%E5%9B%9B%E8%B3%87%E6%96%99%E8%99%95%E7%90%86%E6%B5%81%E7%A8%8B">四、資料處理流程</h2>
+<h3 id="41-%E4%B8%BB%E6%B5%81%E7%A8%8B">4.1 主流程</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart TD
+    A["使用者按下\n『產生報表』按鈕"] --> B["讀取日記帳 Excel"]
+    A --> B2["讀取設定檔 Excel\n（科目主檔、對照表、期初餘額）"]
+    
+    B --> C["Step1 資料清理\n去除空白列、無效列"]
+    B2 --> C
+    
+    C --> D["Step2 科目對照\n將非標準名稱轉為標準科目"]
+    D --> E["Step3 傳票分組\n依日期判斷傳票邊界"]
+    E --> F["Step4 資料檢查"]
+    
+    F --> F1["日期是否有效？"]
+    F --> F2["科目是否存在？"]
+    F --> F3["金額是否為數字？"]
+    F --> F4["傳票借貸是否平衡？"]
+    
+    F1 --> G{有重大錯誤？}
+    F2 --> G
+    F3 --> G
+    F4 --> G
+    
+    G -- "❌ 是" --> H["僅產出\n錯誤清單"]
+    G -- "✅ 否" --> I["Step5 產生分類帳"]
+    
+    I --> J["Step6 計算科目餘額"]
+    J --> K["Step7 產生資產負債表"]
+    J --> L["Step8 產生損益表"]
+    
+    H --> M["匯出\n公司報表產出檔.xlsx"]
+    K --> M
+    L --> M
+    I --> M
+    J --> M
+    
+    M --> N["回寫執行狀態\n到操作面板"]
+
+    style A fill:#1565C0,color:#fff
+    style G fill:#FF6F00,color:#fff
+    style H fill:#C62828,color:#fff
+    style M fill:#2E7D32,color:#fff
+</div></code></pre>
+<h3 id="42-%E5%90%84%E6%AD%A5%E9%A9%9F%E8%A9%B3%E7%B4%B0%E8%AA%AA%E6%98%8E">4.2 各步驟詳細說明</h3>
+<h4 id="step1%E8%B3%87%E6%96%99%E6%B8%85%E7%90%86">Step1：資料清理</h4>
+<pre class="hljs"><code><div>讀取「日記帳」工作表，從第 5 列開始
+↓
+對每一列：
+  若 E欄、F欄、J欄、L欄 全部為空 → 跳過
+  否則 → 納入處理
+↓
+讀取第 1 列 → 取得公司名稱
+讀取第 3 列 → 取得期間資訊
+</div></code></pre>
+<h4 id="step2%E7%A7%91%E7%9B%AE%E5%B0%8D%E7%85%A7">Step2：科目對照</h4>
+<pre class="hljs"><code><div>對每筆分錄的科目字串：
+  1. 先嘗試解析 &quot;代碼+名稱&quot; 格式（如 &quot;8110薪資支出&quot; → 代碼8110）
+  2. 若解析出的代碼存在於科目主檔 → 使用該代碼
+  3. 若不存在 → 查詢科目對照表
+  4. 若對照表也找不到 → 記錄為錯誤「科目找不到」
+</div></code></pre>
+<h4 id="step3%E5%82%B3%E7%A5%A8%E5%88%86%E7%B5%84">Step3：傳票分組</h4>
+<pre class="hljs"><code><div>規則：
+  - A 欄有日期值的列 → 新傳票開始
+  - A 欄無日期的列   → 歸入前一張傳票
+  - 同一傳票的所有借方與貸方歸為一組
+</div></code></pre>
+<h4 id="step4%E8%B3%87%E6%96%99%E6%AA%A2%E6%9F%A5%E5%9B%9B%E5%A4%A7%E6%AA%A2%E6%9F%A5">Step4：資料檢查（四大檢查）</h4>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>規則</th>
+<th>錯誤等級</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日期有效性</td>
+<td>可解析為有效的民國年日期</td>
+<td>🔴 重大</td>
+</tr>
+<tr>
+<td>科目存在性</td>
+<td>科目代碼必須存在於科目主檔（或可由對照表轉換）</td>
+<td>🔴 重大</td>
+</tr>
+<tr>
+<td>金額有效性</td>
+<td>借方/貸方金額必須為有效數字</td>
+<td>🔴 重大</td>
+</tr>
+<tr>
+<td>借貸平衡</td>
+<td>每張傳票 Σ借方 = Σ貸方</td>
+<td>🔴 重大</td>
+</tr>
+</tbody>
+</table>
+<p><strong>重大錯誤處理</strong>：若有任何重大錯誤，OUTPUT 僅產出錯誤清單，不產出正式報表（避免數字失真）。</p>
+<h4 id="step5%E7%94%A2%E7%94%9F%E5%88%86%E9%A1%9E%E5%B8%B3">Step5：產生分類帳</h4>
+<pre class="hljs"><code><div>對每個科目：
+  依日期排序該科目所有分錄
+  逐筆計算餘額：
+    資產/費用科目：餘額 = 前筆餘額 + 借方 - 貸方
+    負債/權益/收入科目：餘額 = 前筆餘額 - 借方 + 貸方
+</div></code></pre>
+<h4 id="step6%E8%A8%88%E7%AE%97%E7%A7%91%E7%9B%AE%E9%A4%98%E9%A1%8D">Step6：計算科目餘額</h4>
+<pre class="hljs"><code><div>對每個科目：
+  期初餘額 = 期初餘額表中的值（無則為 0）
+  本期借方合計 = Σ所有借方金額
+  本期貸方合計 = Σ所有貸方金額
+  期末餘額 = 期初餘額 + 本期借方合計 - 本期貸方合計（資產/費用）
+           = 期初餘額 - 本期借方合計 + 本期貸方合計（負債/權益/收入）
+  借方筆數 = 借方金額 &gt; 0 的筆數
+  貸方筆數 = 貸方金額 &gt; 0 的筆數
+</div></code></pre>
+<h4 id="step7%E7%94%A2%E7%94%9F%E8%B3%87%E7%94%A2%E8%B2%A0%E5%82%B5%E8%A1%A8">Step7：產生資產負債表</h4>
+<pre class="hljs"><code><div>資產項目 = 類別為「資產」的科目期末餘額
+負債項目 = 類別為「負債」的科目期末餘額
+權益項目 = 類別為「權益」的科目期末餘額
+         + 本期損益（收入合計 - 費用合計）
+
+驗證：資產合計 = 負債合計 + 權益合計
+</div></code></pre>
+<h4 id="step8%E7%94%A2%E7%94%9F%E6%90%8D%E7%9B%8A%E8%A1%A8">Step8：產生損益表</h4>
+<pre class="hljs"><code><div>收入項目 = 類別為「收入」的科目本期發生額
+費用項目 = 類別為「費用」的科目本期發生額
+本期淨利 = 收入合計 - 費用合計
+</div></code></pre>
+<hr>
+<h2 id="%E4%BA%94%E8%BC%B8%E5%87%BA%E6%AA%94%E6%A1%88%E8%A6%8F%E6%A0%BC">五、輸出檔案規格</h2>
+<h3 id="51-%E8%BC%B8%E5%87%BA%E6%AA%94%E6%A1%88">5.1 輸出檔案</h3>
+<ul>
+<li>檔名：<code>公司報表產出檔.xlsx</code></li>
+<li>位置：與 <code>帳務資料.xlsx</code> 同目錄</li>
+</ul>
+<h3 id="52-%E5%B7%A5%E4%BD%9C%E8%A1%A8%E6%B8%85%E5%96%AE">5.2 工作表清單</h3>
+<table>
+<thead>
+<tr>
+<th>順序</th>
+<th>工作表名稱</th>
+<th>內容</th>
+<th>Phase 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>INDEX</strong></td>
+<td>科目索引總覽（含超連結）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>日記帳整理</strong></td>
+<td>標準化後的日記帳資料</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>合併分類帳</strong></td>
+<td>所有科目明細垂直排列</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>科目餘額表</strong></td>
+<td>各科目期初/本期/期末</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>資產負債表</strong></td>
+<td>期末資負狀況</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>損益表</strong></td>
+<td>本期損益</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>錯誤清單</strong></td>
+<td>匯入檢查發現的問題</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="53-%E5%90%84%E5%B7%A5%E4%BD%9C%E8%A1%A8%E6%A0%BC%E5%BC%8F%E8%AA%AA%E6%98%8E">5.3 各工作表格式說明</h3>
+<h4 id="%E2%91%A0-index%E7%A7%91%E7%9B%AE%E7%B4%A2%E5%BC%95">① INDEX（科目索引）</h4>
+<p><strong>標題區</strong>（第 1-3 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱 + 「會計科目索引」</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>期間資訊（如「114年1月1日 至 114年12月31日」）</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>欄位標題列（凍結窗格起始列）</td>
+</tr>
+<tr>
+<td>第 4 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>No.</td>
+<td>數字，置中</td>
+<td>流水號</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>科目代碼</td>
+<td>文字，置中</td>
+<td>如 <code>1111</code>、<code>111200</code></td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>科目名稱</td>
+<td>文字，靠左</td>
+<td>含超連結 🔗 → 合併分類帳對應位置</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>期初餘額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>科目期初結轉金額</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>借方筆數</td>
+<td>數字，置中</td>
+<td>本期借方分錄筆數</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>借方發生數</td>
+<td><code>#,##0</code>，靠右</td>
+<td>本期借方金額合計</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>貸方筆數</td>
+<td>數字，置中</td>
+<td>本期貸方分錄筆數</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>貸方發生數</td>
+<td><code>#,##0</code>，靠右</td>
+<td>本期貸方金額合計</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>期末餘額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>期初 ± 本期借貸</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版面草圖</strong>：</p>
+<pre class="hljs"><code><div>    A     B        C           D          E       F         G       H          I
+┌────┬──────┬────────────┬──────────┬──────┬──────────┬──────┬──────────┬──────────┐
+│    │      │ 景麗企業股份有限公司 — 會計科目索引                                 │ ← 第1列
+├────┼──────┼────────────┼──────────┼──────┼──────────┼──────┼──────────┼──────────┤
+│    │      │ 114年1月1日 至 114年12月31日                                        │ ← 第2列
+├────┼──────┼────────────┼──────────┼──────┼──────────┼──────┼──────────┼──────────┤
+│No. │科目代碼│科目名稱    │期初餘額   │借方筆│借方發生數 │貸方筆│貸方發生數 │期末餘額  │ ← 第3列（標題）
+├────┼──────┼────────────┼──────────┼──────┼──────────┼──────┼──────────┼──────────┤
+│ 1  │ 1111 │ 現金  🔗   │1,798,457 │  0   │        0 │  0   │        0 │1,798,457│
+│ 2  │111200│ 銀行存款 🔗│31,357,211│  0   │        0 │  0   │        0 │31,357,211│
+│... │      │            │          │      │          │      │          │         │
+├────┴──────┴────────────┴──────────┴──────┴──────────┴──────┴──────────┴──────────┤
+│ 底部連結：[📋 日記帳整理] [📊 科目餘額表] [🏦 資產負債表] [💰 損益表] [⚠️ 錯誤清單]  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</div></code></pre>
+<p>🔗 = C 欄超連結，點擊跳至「合併分類帳」對應科目區塊</p>
+<h4 id="%E2%91%A1-%E6%97%A5%E8%A8%98%E5%B8%B3%E6%95%B4%E7%90%86">② 日記帳整理</h4>
+<p>用途：顯示經過科目對照、標準化後的日記帳，方便使用者與原始日記帳對照確認。</p>
+<p><strong>標題區</strong>（第 1-3 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱 + 「日記帳整理」</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>期間資訊</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>欄位標題列（凍結窗格起始列）</td>
+</tr>
+<tr>
+<td>第 4 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>原始列號</td>
+<td>數字，置中</td>
+<td>對應「帳務資料.xlsx → 日記帳」的 Excel 列號，方便回頭查找修改</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>日期</td>
+<td>民國年 <code>114/01/31</code>，置中</td>
+<td>標準化後的日期（繼承補齊後）</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>傳票號碼</td>
+<td>文字，置中</td>
+<td>原始值（可為空）</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>科目代碼</td>
+<td>文字，置中</td>
+<td>標準化後的科目代碼</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>科目名稱</td>
+<td>文字，靠左</td>
+<td>標準化後的科目名稱</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>摘要</td>
+<td>文字，靠左</td>
+<td>原始值</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>借方金額</td>
+<td><code>#,##0</code>，靠右，藍字</td>
+<td>借方金額（空值不顯示 0）</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>貸方金額</td>
+<td><code>#,##0</code>，靠右，紅字</td>
+<td>貸方金額（空值不顯示 0）</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>原始科目</td>
+<td>文字，靠左，灰字</td>
+<td>經對照轉換前的原始寫法（未轉換則空白）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版面草圖</strong>：</p>
+<pre class="hljs"><code><div>    A       B          C       D       E          F        G          H        I
+┌──────┬──────────┬──────┬──────┬────────────┬────────┬──────────┬──────────┬──────────┐
+│      │          │      │      │ 景麗企業股份有限公司 — 日記帳整理                    │ ← 第1列
+├──────┼──────────┼──────┼──────┼────────────┼────────┼──────────┼──────────┼──────────┤
+│      │          │      │      │ 114年1月1日 至 114年12月31日                          │ ← 第2列
+├──────┼──────────┼──────┼──────┼────────────┼────────┼──────────┼──────────┼──────────┤
+│原始列│ 日期     │傳票號│科目  │科目名稱    │ 摘要   │ 借方金額 │ 貸方金額 │原始科目  │ ← 第3列
+│號    │          │碼    │代碼  │            │        │          │          │          │
+├──────┼──────────┼──────┼──────┼────────────┼────────┼──────────┼──────────┼──────────┤
+│  5   │114/01/31 │      │ 8110 │薪資支出    │ 1月薪  │ 200,000  │          │          │ ← 借方
+│  6   │114/01/31 │      │ 1111 │現金        │        │          │ 200,000  │          │ ← 貸方
+├──────┼──────────┼──────┼──────┼────────────┼────────┼──────────┼──────────┼──────────┤
+│ 15   │114/02/10 │      │ 8115 │郵電費      │ 電話費 │   5,200  │          │電話費    │ ← 有對照轉換
+│ 16   │114/02/10 │      │ 1111 │現金        │        │          │   5,200  │          │
+├──────┼──────────┼──────┼──────┼────────────┼────────┼──────────┼──────────┼──────────┤
+│      │          │      │      │            │  合計  │X,XXX,XXX │X,XXX,XXX │          │ ← 合計列
+└──────┴──────────┴──────┴──────┴────────────┴────────┴──────────┴──────────┴──────────┘
+
+底部連結：[🔍 回INDEX]
+</div></code></pre>
+<p><strong>特殊規則</strong>：</p>
+<ul>
+<li>每張傳票之間以<strong>淺灰底色交替</strong>區分（奇數傳票白底、偶數傳票 #F9F9F9）</li>
+<li>I 欄「原始科目」只在經對照表轉換時才顯示，讓使用者知道哪些科目被自動轉換了</li>
+<li>最後一列為合計列（粗體、淺灰底），驗證 G 欄合計 = H 欄合計</li>
+</ul>
+<h4 id="%E2%91%A2-%E5%90%88%E4%BD%B5%E5%88%86%E9%A1%9E%E5%B8%B3">③ 合併分類帳</h4>
+<p>所有科目的明細<strong>垂直排列</strong>，每個科目為一個區塊。</p>
+<p><strong>標題區</strong>（第 1-2 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱 + 「合併分類帳」</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>期間資訊</td>
+</tr>
+<tr>
+<td>第 3 列起</td>
+<td>各科目區塊（科目標題 → 欄位標題 → 明細 → 小計 → 空白列 → 下一科目）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>日期</td>
+<td>民國年 <code>114/01/31</code>，置中</td>
+<td>交易日期（期初列顯示「期初」）</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>傳票號碼</td>
+<td>文字，置中</td>
+<td>原始值</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>摘要</td>
+<td>文字，靠左</td>
+<td>交易摘要（期初列顯示「結轉金額」）</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>借方金額</td>
+<td><code>#,##0</code>，靠右，藍字</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>貸方金額</td>
+<td><code>#,##0</code>，靠右，紅字</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>借/貸</td>
+<td>文字，置中</td>
+<td><code>借</code> 或 <code>貸</code>（餘額方向）</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>餘額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>逐筆累計餘額</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每個科目區塊結構</strong>：</p>
+<pre class="hljs"><code><div>第 N 列：【科目代碼】科目名稱（A-C 合併儲存格）          G 欄：「↑ 回INDEX」超連結
+第 N+1 列：欄位標題列（日期 / 傳票號碼 / 摘要 / 借方金額 / 貸方金額 / 借貸 / 餘額）
+第 N+2 列：期初餘額列
+第 N+3~ 列：明細資料（依日期排序）
+第 M 列：小計列（借方/貸方筆數與合計、期末餘額）
+第 M+1 列：空白列（科目區塊分隔）
+</div></code></pre>
+<p><strong>版面草圖</strong>：</p>
+<pre class="hljs"><code><div>景麗企業股份有限公司 — 合併分類帳（依科目排序）
+
+【1111】現金                                            ↑ 回INDEX 🔗
+┌──────────┬────────┬──────────────┬──────────┬──────────┬────┬──────────┐
+│ 日期     │傳票號碼│ 摘要         │ 借方金額 │ 貸方金額 │借/貸│ 餘額     │
+├──────────┼────────┼──────────────┼──────────┼──────────┼────┼──────────┤
+│ (期初)   │        │ 結轉金額     │          │          │ 借 │1,798,457 │
+├──────────┼────────┼──────────────┼──────────┼──────────┼────┼──────────┤
+│ 小計     │借方 0 筆  貸方 0 筆   │        0 │        0 │    │1,798,457 │
+└──────────┴────────┴──────────────┴──────────┴──────────┴────┴──────────┘
+
+（空白列分隔）
+
+【111200】銀行存款                                      ↑ 回INDEX 🔗
+┌──────────┬────────┬──────────────┬──────────┬──────────┬────┬──────────┐
+│ ...      │        │              │          │          │    │          │
+</div></code></pre>
+<h4 id="%E2%91%A3-%E7%A7%91%E7%9B%AE%E9%A4%98%E9%A1%8D%E8%A1%A8">④ 科目餘額表</h4>
+<p><strong>標題區</strong>（第 1-3 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱 + 「科目餘額表」</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>期間資訊</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>欄位標題列（凍結窗格起始列）</td>
+</tr>
+<tr>
+<td>第 4 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>No.</td>
+<td>數字，置中</td>
+<td>流水號</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>科目代碼</td>
+<td>文字，置中</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>科目名稱</td>
+<td>文字，靠左</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>類別</td>
+<td>文字，置中</td>
+<td>資產/負債/權益/收入/費用</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>期初餘額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>從期初餘額表帶入</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>本期借方筆數</td>
+<td>數字，置中</td>
+<td>借方金額 &gt; 0 的筆數</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>本期借方合計</td>
+<td><code>#,##0</code>，靠右，藍字</td>
+<td>Σ借方金額</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>本期貸方筆數</td>
+<td>數字，置中</td>
+<td>貸方金額 &gt; 0 的筆數</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>本期貸方合計</td>
+<td><code>#,##0</code>，靠右，紅字</td>
+<td>Σ貸方金額</td>
+</tr>
+<tr>
+<td><strong>J</strong></td>
+<td>期末餘額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>期初 ± 本期借貸</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版面草圖</strong>：</p>
+<pre class="hljs"><code><div>    A     B        C           D      E          F     G          H     I          J
+┌────┬──────┬────────────┬──────┬──────────┬─────┬──────────┬─────┬──────────┬──────────┐
+│    │      │ 景麗企業股份有限公司 — 科目餘額表                                        │ ← 第1列
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │ 114年1月1日 至 114年12月31日                                              │ ← 第2列
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│No. │科目  │科目名稱    │類別  │期初餘額  │借方 │本期借方  │貸方 │本期貸方  │期末餘額  │ ← 第3列
+│    │代碼  │            │      │          │筆數 │合計      │筆數 │合計      │          │
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │【資產】    │      │          │     │          │     │          │          │ ← 類別標題
+│ 1  │ 1111 │現金        │資產  │1,798,457 │  5  │  200,000 │ 12  │  850,000 │1,148,457 │
+│ 2  │111200│銀行存款    │資產  │31,357,211│  3  │1,000,000 │  2  │  500,000 │31,857,211│
+│... │      │            │      │          │     │          │     │          │          │
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │資產小計    │      │XX,XXX,XXX│     │X,XXX,XXX │     │X,XXX,XXX │XX,XXX,XXX│ ← 小計（灰底粗體）
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │【負債】    │      │          │     │          │     │          │          │ ← 類別標題
+│... │      │            │      │          │     │          │     │          │          │
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │負債小計    │      │          │     │          │     │          │          │ ← 小計
+│... │      │            │      │          │     │          │     │          │          │ （權益/收入/費用同理）
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │合計        │      │XX,XXX,XXX│     │XX,XXX,XXX│     │XX,XXX,XXX│XX,XXX,XXX│ ← 總計（深灰底粗體）
+├────┼──────┼────────────┼──────┼──────────┼─────┼──────────┼─────┼──────────┼──────────┤
+│    │      │驗證：借方合計 - 貸方合計 = 0  ✅                                          │ ← 驗證列
+└────┴──────┴────────────┴──────┴──────────┴─────┴──────────┴─────┴──────────┴──────────┘
+
+底部連結：[🔍 回INDEX]
+</div></code></pre>
+<p><strong>特殊規則</strong>：</p>
+<ul>
+<li>每個類別（資產/負債/權益/收入/費用）前加<strong>類別標題列</strong>（如「【資產】」），底色 #E3F2FD（淺藍）</li>
+<li>每個類別後加<strong>小計列</strong>，底色 #F2F2F2（淺灰），粗體</li>
+<li>最後一列為<strong>總計列</strong>，底色 #D9D9D9（深灰），粗體</li>
+<li>總計列後加<strong>驗證列</strong>：借方合計 - 貸方合計 應 = 0（平衡檢查）</li>
+</ul>
+<h4 id="%E2%91%A4-%E8%B3%87%E7%94%A2%E8%B2%A0%E5%82%B5%E8%A1%A8">⑤ 資產負債表</h4>
+<p><strong>標題區</strong>（第 1-4 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>「資產負債表」</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>基準日（如「民國114年12月31日」）</td>
+</tr>
+<tr>
+<td>第 4 列</td>
+<td>「單位：新台幣元」+ 欄位標題</td>
+</tr>
+<tr>
+<td>第 5 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>資產項目</td>
+<td>文字，靠左</td>
+<td>資產科目名稱（含縮排層次）</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>資產金額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>科目期末餘額（累計折舊以括號表示）</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>負債及權益項目</td>
+<td>文字，靠左</td>
+<td>負債/權益科目名稱</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>負債及權益金額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>科目期末餘額</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版面草圖</strong>：</p>
+<pre class="hljs"><code><div>景麗企業股份有限公司
+資產負債表
+民國114年12月31日
+                                                        單位：新台幣元
+┌────────────────────────┬───────────┬──────────────────────┬──────────┐
+│     資產項目           │   金額    │   負債及權益項目      │   金額   │
+├────────────────────────┼───────────┼──────────────────────┼──────────┤
+│ 流動資產               │           │ 流動負債             │          │
+│   現金                 │ X,XXX,XXX │   應付稅款           │    X,XXX │
+│   銀行存款             │XX,XXX,XXX │                      │          │
+│   預付費用             │       XXX │ 流動負債總額         │    X,XXX │
+│   留抵稅額             │       XXX │                      │          │
+│ 流動資產總額           │XX,XXX,XXX │ 權益                 │          │
+│                        │           │   股本               │ X,XXX,XXX│
+│ 不動產、廠房及設備     │           │   法定盈餘公積       │ X,XXX,XXX│
+│   房屋及建築           │ X,XXX,XXX │   本期損益           │ X,XXX,XXX│
+│   減：累計折舊         │  (XXX,XXX)│ 權益總額             │XX,XXX,XXX│
+│   辦公設備             │ X,XXX,XXX │                      │          │
+│   減：累計折舊         │(X,XXX,XXX)│                      │          │
+│ 不動產總額             │   XXX,XXX │                      │          │
+├────────────────────────┼───────────┼──────────────────────┼──────────┤
+│ 資產總計               │XX,XXX,XXX │ 負債及權益總計       │XX,XXX,XXX│
+└────────────────────────┴───────────┴──────────────────────┴──────────┘
+</div></code></pre>
+<h4 id="%E2%91%A5-%E6%90%8D%E7%9B%8A%E8%A1%A8">⑥ 損益表</h4>
+<p><strong>標題區</strong>（第 1-4 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>「損益表」</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>期間（如「民國114年1月1日 至 114年12月31日」）</td>
+</tr>
+<tr>
+<td>第 4 列</td>
+<td>「單位：新台幣元」+ 欄位標題</td>
+</tr>
+<tr>
+<td>第 5 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>項目</td>
+<td>文字，靠左</td>
+<td>收入/費用科目名稱（含縮排層次與小計標題）</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>金額</td>
+<td><code>#,##0</code>，靠右</td>
+<td>本期發生額（小計列為合計數）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版面草圖</strong>：</p>
+<pre class="hljs"><code><div>景麗企業股份有限公司
+損益表
+民國114年1月1日 至 114年12月31日
+                                                        單位：新台幣元
+┌──────────────────────────────────────────────┬───────────┐
+│ 項目                                         │   金額    │
+├──────────────────────────────────────────────┼───────────┤
+│ 營業收入                                     │           │
+│   佣金收入                                   │XX,XXX,XXX │
+│ 營業收入合計                                 │XX,XXX,XXX │
+│                                              │           │
+│ 營業費用                                     │           │
+│   薪資支出                                   │ X,XXX,XXX │
+│   租金支出                                   │   XXX,XXX │
+│   文具用品                                   │     X,XXX │
+│   旅費                                       │    XX,XXX │
+│   ...（各費用科目）                           │           │
+│ 營業費用合計                                 │XX,XXX,XXX │
+│                                              │           │
+│ 營業淨利（淨損）                             │ X,XXX,XXX │
+└──────────────────────────────────────────────┴───────────┘
+</div></code></pre>
+<h4 id="%E2%91%A6-%E9%8C%AF%E8%AA%A4%E6%B8%85%E5%96%AE">⑦ 錯誤清單</h4>
+<p><strong>標題區</strong>（第 1-3 列）：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 列</td>
+<td>公司名稱 + 「匯入檢查 — 錯誤清單」</td>
+</tr>
+<tr>
+<td>第 2 列</td>
+<td>執行時間（如「執行時間：2026/02/28 14:30」）</td>
+</tr>
+<tr>
+<td>第 3 列</td>
+<td>欄位標題列（凍結窗格起始列）</td>
+</tr>
+<tr>
+<td>第 4 列起</td>
+<td>資料列</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Excel 欄位對應</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>Excel 欄</th>
+<th>欄位名稱</th>
+<th>格式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>錯誤編號</td>
+<td>數字，置中</td>
+<td>流水號</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>原始列號</td>
+<td>數字/文字，置中</td>
+<td>日記帳 Excel 的列號（範圍如 <code>78~82</code>）</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>日期</td>
+<td>文字，置中</td>
+<td>該列的日期值（原始值）</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>科目</td>
+<td>文字，靠左</td>
+<td>該列的科目值（原始值）</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>摘要</td>
+<td>文字，靠左</td>
+<td>該列的摘要值</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>錯誤類別</td>
+<td>文字，置中</td>
+<td><code>日期錯誤</code>/<code>科目不存在</code>/<code>金額格式錯誤</code>/<code>借貸不平</code></td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>錯誤說明</td>
+<td>文字，靠左</td>
+<td>詳細中文描述（含建議修正方式）</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>嚴重程度</td>
+<td>文字，置中</td>
+<td><code>🔴 重大</code> / <code>🟡 警告</code></td>
+</tr>
+</tbody>
+</table>
+<p>範例：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>列號</th>
+<th>日期</th>
+<th>科目</th>
+<th>摘要</th>
+<th>錯誤類別</th>
+<th>錯誤說明</th>
+<th>嚴重程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>13</td>
+<td>114/0531</td>
+<td>8110薪資支出</td>
+<td>5月薪</td>
+<td>日期錯誤</td>
+<td>日期格式「114/0531」無法解析，建議改為「114/05/31」</td>
+<td>🟡 警告</td>
+</tr>
+<tr>
+<td>2</td>
+<td>45</td>
+<td>114/09/20</td>
+<td>9999雜項</td>
+<td>雜支</td>
+<td>科目不存在</td>
+<td>科目「9999」不在科目主檔中，也無對照表對應</td>
+<td>🔴 重大</td>
+</tr>
+<tr>
+<td>3</td>
+<td>78~82</td>
+<td>114/10/15</td>
+<td>—</td>
+<td>—</td>
+<td>借貸不平</td>
+<td>傳票借方合計 50,000 ≠ 貸方合計 48,000，差額 2,000</td>
+<td>🔴 重大</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%E5%85%ADexcel-%E6%A8%A3%E5%BC%8F%E8%A6%8F%E7%AF%84">六、Excel 樣式規範</h2>
+<h3 id="61-%E5%85%B1%E9%80%9A%E6%A8%A3%E5%BC%8F">6.1 共通樣式</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>標題字體</td>
+<td>微軟正黑體 14pt 粗體</td>
+</tr>
+<tr>
+<td>欄位標題</td>
+<td>微軟正黑體 11pt 粗體，底色 #4472C4（藍），白字</td>
+</tr>
+<tr>
+<td>資料內容</td>
+<td>微軟正黑體 10pt</td>
+</tr>
+<tr>
+<td>金額格式</td>
+<td><code>#,##0</code>（千分位，無小數）</td>
+</tr>
+<tr>
+<td>日期格式</td>
+<td>民國年顯示（如 <code>114/01/31</code>）</td>
+</tr>
+<tr>
+<td>借方金額</td>
+<td>藍色字 (#1565C0)</td>
+</tr>
+<tr>
+<td>貸方金額</td>
+<td>紅色字 (#C62828)</td>
+</tr>
+<tr>
+<td>錯誤列</td>
+<td>底色 #FFE0E0（淺紅）</td>
+</tr>
+<tr>
+<td>小計列</td>
+<td>底色 #F2F2F2（淺灰），粗體</td>
+</tr>
+<tr>
+<td>超連結</td>
+<td>藍色底線字</td>
+</tr>
+<tr>
+<td>凍結窗格</td>
+<td>標題列凍結（使捲動時標題可見）</td>
+</tr>
+<tr>
+<td>欄寬</td>
+<td>自動調整（fit content）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-%E5%8D%B0%E5%88%B7%E8%A8%AD%E5%AE%9A">6.2 印刷設定</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>紙張大小</td>
+<td>A4</td>
+</tr>
+<tr>
+<td>方向</td>
+<td>橫向（分類帳、科目餘額表）/ 直向（資負表、損益表）</td>
+</tr>
+<tr>
+<td>縮放</td>
+<td>調整為一頁寬</td>
+</tr>
+<tr>
+<td>頁首</td>
+<td>公司名稱</td>
+</tr>
+<tr>
+<td>頁尾</td>
+<td>頁碼</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%E4%B8%83%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B">七、操作流程</h2>
+<h3 id="71-%E9%A6%96%E6%AC%A1%E4%BD%BF%E7%94%A8%E6%B5%81%E7%A8%8B">7.1 首次使用流程</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart TD
+    A(["🚀 開始"]) --> B["準備 系統設定檔.xlsx"]
+    B --> B1["填寫科目主檔"]
+    B --> B2["填寫科目對照表（可選）"]
+    B --> B3["填寫期初餘額"]
+    B1 --> C["準備 帳務資料.xlsx"]
+    B2 --> C
+    B3 --> C
+    C --> C1["在日記帳工作表\n輸入帳務資料"]
+    C1 --> D["切到操作面板"]
+    D --> E["按下『產生報表』"]
+    E --> F{"有錯誤？"}
+    F -- "❌ 有" --> G["開啟 OUTPUT\n查看錯誤清單"]
+    G --> H["回日記帳/設定檔修正"]
+    H --> E
+    F -- "✅ 無" --> I["開啟 OUTPUT\n查看報表結果"]
+    I --> J(["✅ 完成"])
+
+    style A fill:#4CAF50,color:#fff
+    style J fill:#4CAF50,color:#fff
+    style E fill:#1565C0,color:#fff
+    style G fill:#C62828,color:#fff
+</div></code></pre>
+<h3 id="72-%E6%97%A5%E5%B8%B8%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B">7.2 日常操作流程</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    A["📝 在 Excel\n新增日記帳分錄"] --> B["🔘 按下\n『產生報表』"]
+    B --> C{"檢查通過？"}
+    C -- "✅" --> D["📄 開啟 OUTPUT\n查看結果"]
+    C -- "❌" --> E["查看錯誤清單"]
+    E --> F["回 Excel 修正"]
+    F --> B
+
+    style B fill:#1565C0,color:#fff
+    style D fill:#2E7D32,color:#fff
+    style E fill:#C62828,color:#fff
+</div></code></pre>
+<h3 id="73-%E5%B9%B4%E5%BA%A6%E6%8F%9B%E5%B8%B3%E6%B5%81%E7%A8%8B">7.3 年度換帳流程</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    A["確認本年度\n報表正確"] --> B["備份本年度\n所有 Excel 檔"]
+    B --> C["修改 系統設定檔\n更新期初餘額"]
+    C --> C1["資產/負債/權益\n填入前年度期末餘額"]
+    C --> C2["收入/費用\n期初設為 0"]
+    C1 --> D["清空日記帳\n開始新年度輸入"]
+    C2 --> D
+
+    style A fill:#4CAF50,color:#fff
+    style B fill:#FF9800,color:#fff
+    style D fill:#1565C0,color:#fff
+</div></code></pre>
+<hr>
+<h2 id="%E5%85%AB%E9%8C%AF%E8%AA%A4%E8%99%95%E7%90%86%E5%8E%9F%E5%89%87">八、錯誤處理原則</h2>
+<h3 id="81-%E9%8C%AF%E8%AA%A4%E5%88%86%E7%B4%9A">8.1 錯誤分級</h3>
+<table>
+<thead>
+<tr>
+<th>等級</th>
+<th>符號</th>
+<th>說明</th>
+<th>處理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 重大</td>
+<td>CRITICAL</td>
+<td>影響報表正確性</td>
+<td><strong>不產出正式報表</strong>，僅輸出錯誤清單</td>
+</tr>
+<tr>
+<td>🟡 警告</td>
+<td>WARNING</td>
+<td>不影響計算但可能有問題</td>
+<td>產出報表，但在錯誤清單中列出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-%E9%87%8D%E5%A4%A7%E9%8C%AF%E8%AA%A4%E5%AE%9A%E7%BE%A9">8.2 重大錯誤定義</h3>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>借貸不平</td>
+<td>某張傳票的借方合計 ≠ 貸方合計</td>
+</tr>
+<tr>
+<td>科目不存在</td>
+<td>科目代碼不在科目主檔，也無法由對照表轉換</td>
+</tr>
+<tr>
+<td>金額格式錯誤</td>
+<td>借方或貸方欄位不是有效數字</td>
+</tr>
+<tr>
+<td>日期無法解析</td>
+<td>日期欄位無法轉為有效日期</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-%E8%AD%A6%E5%91%8A%E5%AE%9A%E7%BE%A9">8.3 警告定義</h3>
+<table>
+<thead>
+<tr>
+<th>警告</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日期格式不標準</td>
+<td>可解析但格式不標準（如 <code>114/0531</code>）</td>
+</tr>
+<tr>
+<td>科目經對照轉換</td>
+<td>原始科目名稱經對照表轉換為標準科目（提醒使用者確認）</td>
+</tr>
+<tr>
+<td>空白摘要</td>
+<td>某筆分錄的摘要為空白</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-%E4%BD%BF%E7%94%A8%E8%80%85%E4%BF%AE%E6%AD%A3%E6%B5%81%E7%A8%8B">8.4 使用者修正流程</h3>
+<pre class="hljs"><code><div>OUTPUT 有錯誤
+↓
+打開錯誤清單 → 看到 &quot;列號 13, 日期格式錯誤&quot;
+↓
+回到 帳務資料.xlsx → 找到第 13 列 → 修正日期
+↓
+再按一次「產生報表」
+↓
+錯誤消失 → 報表正常產出
+</div></code></pre>
+<hr>
+<h2 id="%E4%B9%9Dpython-%E7%A8%8B%E5%BC%8F%E5%85%A5%E5%8F%A3%E8%A8%AD%E8%A8%88">九、Python 程式入口設計</h2>
+<h3 id="91-mainpy-%E5%9F%B7%E8%A1%8C%E6%96%B9%E5%BC%8F">9.1 main.py 執行方式</h3>
+<pre class="hljs"><code><div>命令列：AccountingBook.exe &lt;日記帳路徑&gt; &lt;設定檔路徑&gt;
+範例：  AccountingBook.exe &quot;帳務資料.xlsx&quot; &quot;系統設定檔.xlsx&quot;
+</div></code></pre>
+<h3 id="92-%E7%A8%8B%E5%BC%8F%E5%9F%B7%E8%A1%8C%E6%B5%81%E7%A8%8B%E8%99%9B%E6%93%AC%E7%A2%BC">9.2 程式執行流程（虛擬碼）</h3>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">main</span><span class="hljs-params">(journal_path, config_path)</span>:</span>
+    <span class="hljs-comment"># 1. 讀取設定</span>
+    accounts = read_account_master(config_path)     <span class="hljs-comment"># 科目主檔</span>
+    mappings = read_account_mapping(config_path)     <span class="hljs-comment"># 對照表</span>
+    balances = read_opening_balances(config_path)    <span class="hljs-comment"># 期初餘額</span>
+    
+    <span class="hljs-comment"># 2. 讀取日記帳</span>
+    company_name, period_info, raw_entries = read_journal(journal_path)
+    
+    <span class="hljs-comment"># 3. 資料處理</span>
+    entries = clean_data(raw_entries)                 <span class="hljs-comment"># 清理</span>
+    entries = map_accounts(entries, mappings)          <span class="hljs-comment"># 科目對照</span>
+    vouchers = group_vouchers(entries)                <span class="hljs-comment"># 傳票分組</span>
+    errors = validate_all(vouchers, accounts)         <span class="hljs-comment"># 檢查</span>
+    
+    <span class="hljs-comment"># 4. 判斷是否有重大錯誤</span>
+    has_critical = any(e.level == <span class="hljs-string">'CRITICAL'</span> <span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> errors)
+    
+    <span class="hljs-comment"># 5. 產生報表</span>
+    output_path = journal_path.replace(<span class="hljs-string">'.xlsx'</span>, <span class="hljs-string">'_OUTPUT.xlsx'</span>)
+    
+    <span class="hljs-keyword">if</span> has_critical:
+        <span class="hljs-comment"># 僅輸出錯誤清單 + 日記帳整理</span>
+        write_error_only_output(output_path, errors, entries, company_name)
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-comment"># 產生完整報表</span>
+        ledger = build_ledger(entries, accounts, balances)
+        balance_table = calc_balances(ledger, balances)
+        
+        write_full_output(
+            output_path, company_name, period_info,
+            entries, ledger, balance_table, errors
+        )
+    
+    <span class="hljs-comment"># 6. 回寫執行狀態到操作面板</span>
+    write_status(journal_path, len(entries), len(errors), has_critical)
+</div></code></pre>
+<h3 id="93-%E6%A0%B8%E5%BF%83%E5%B7%A5%E5%85%B7%E5%87%BD%E6%95%B8">9.3 核心工具函數</h3>
+<h4 id="%E7%A7%91%E7%9B%AE%E4%BB%A3%E7%A2%BC%E8%A7%A3%E6%9E%90">科目代碼解析</h4>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> re
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">parse_account_code</span><span class="hljs-params">(text: str)</span> -&gt; tuple[str, str]:</span>
+    <span class="hljs-string">"""
+    "8110薪資支出" → ("8110", "薪資支出")
+    "1199A進項稅額" → ("1199A", "進項稅額")
+    """</span>
+    match = re.match(<span class="hljs-string">r'^([0-9A-Za-z]+)'</span>, text.strip())
+    <span class="hljs-keyword">if</span> match:
+        code = match.group(<span class="hljs-number">1</span>)
+        name = text[match.end():].strip()
+        <span class="hljs-keyword">return</span> code, name
+    <span class="hljs-keyword">return</span> <span class="hljs-string">""</span>, text.strip()
+</div></code></pre>
+<h4 id="%E7%A7%91%E7%9B%AE%E9%A1%9E%E5%88%A5%E6%8E%A8%E6%96%B7">科目類別推斷</h4>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">infer_account_type</span><span class="hljs-params">(code: str)</span> -&gt; tuple[str, str]:</span>
+    <span class="hljs-string">"""回傳 (類別, 正常餘額方向)"""</span>
+    first = code[<span class="hljs-number">0</span>] <span class="hljs-keyword">if</span> code <span class="hljs-keyword">else</span> <span class="hljs-string">''</span>
+    mapping = {
+        <span class="hljs-string">'1'</span>: (<span class="hljs-string">'資產'</span>, <span class="hljs-string">'借'</span>), <span class="hljs-string">'2'</span>: (<span class="hljs-string">'負債'</span>, <span class="hljs-string">'貸'</span>),
+        <span class="hljs-string">'3'</span>: (<span class="hljs-string">'權益'</span>, <span class="hljs-string">'貸'</span>), <span class="hljs-string">'4'</span>: (<span class="hljs-string">'收入'</span>, <span class="hljs-string">'貸'</span>),
+        <span class="hljs-string">'5'</span>: (<span class="hljs-string">'費用'</span>, <span class="hljs-string">'借'</span>), <span class="hljs-string">'6'</span>: (<span class="hljs-string">'費用'</span>, <span class="hljs-string">'借'</span>),
+        <span class="hljs-string">'7'</span>: (<span class="hljs-string">'費用'</span>, <span class="hljs-string">'借'</span>), <span class="hljs-string">'8'</span>: (<span class="hljs-string">'費用'</span>, <span class="hljs-string">'借'</span>),
+        <span class="hljs-string">'9'</span>: (<span class="hljs-string">'費用'</span>, <span class="hljs-string">'借'</span>),
+    }
+    <span class="hljs-keyword">return</span> mapping.get(first, (<span class="hljs-string">'未分類'</span>, <span class="hljs-string">'借'</span>))
+</div></code></pre>
+<h4 id="%E6%B0%91%E5%9C%8B%E5%B9%B4%E6%97%A5%E6%9C%9F%E8%BD%89%E6%8F%9B">民國年日期轉換</h4>
+<pre class="hljs"><code><div><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> date, datetime
+<span class="hljs-keyword">import</span> re
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">parse_roc_date</span><span class="hljs-params">(text)</span> -&gt; date | <span class="hljs-keyword">None</span>:</span>
+    <span class="hljs-string">"""支援：114/01/31, 114/1/31, 114/0131, datetime 物件"""</span>
+    <span class="hljs-keyword">if</span> isinstance(text, (date, datetime)):
+        <span class="hljs-keyword">return</span> text <span class="hljs-keyword">if</span> isinstance(text, date) <span class="hljs-keyword">else</span> text.date()
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> text:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    text = str(text).strip()
+    <span class="hljs-comment"># 114/01/31 or 114/1/31</span>
+    m = re.match(<span class="hljs-string">r'(\d{2,3})/(\d{1,2})/(\d{1,2})'</span>, text)
+    <span class="hljs-keyword">if</span> m:
+        <span class="hljs-keyword">return</span> date(int(m.group(<span class="hljs-number">1</span>)) + <span class="hljs-number">1911</span>, int(m.group(<span class="hljs-number">2</span>)), int(m.group(<span class="hljs-number">3</span>)))
+    <span class="hljs-comment"># 114/0131</span>
+    m = re.match(<span class="hljs-string">r'(\d{2,3})/(\d{4})'</span>, text)
+    <span class="hljs-keyword">if</span> m:
+        md = m.group(<span class="hljs-number">2</span>)
+        <span class="hljs-keyword">return</span> date(int(m.group(<span class="hljs-number">1</span>)) + <span class="hljs-number">1911</span>, int(md[:<span class="hljs-number">2</span>]), int(md[<span class="hljs-number">2</span>:]))
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">format_roc_date</span><span class="hljs-params">(d: date)</span> -&gt; str:</span>
+    <span class="hljs-string">"""date → "114/01/31" """</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f"<span class="hljs-subst">{d.year - <span class="hljs-number">1911</span>}</span>/<span class="hljs-subst">{d.month:<span class="hljs-number">02</span>d}</span>/<span class="hljs-subst">{d.day:<span class="hljs-number">02</span>d}</span>"</span>
+</div></code></pre>
+<hr>
+<h2 id="%E5%8D%81phase-1-%E5%8A%9F%E8%83%BD%E7%AF%84%E5%9C%8D">十、Phase 1 功能範圍</h2>
+<h3 id="101-%E5%8C%85%E5%90%AB">10.1 包含</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>功能</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>讀取日記帳 Excel</td>
+<td>解析帳務資料.xlsx 的日記帳工作表</td>
+</tr>
+<tr>
+<td>2</td>
+<td>讀取設定檔 Excel</td>
+<td>科目主檔、對照表、期初餘額</td>
+</tr>
+<tr>
+<td>3</td>
+<td>資料清理</td>
+<td>去除空白列、無效列</td>
+</tr>
+<tr>
+<td>4</td>
+<td>科目對照</td>
+<td>非標準名稱自動轉換</td>
+</tr>
+<tr>
+<td>5</td>
+<td>傳票分組</td>
+<td>依日期判斷傳票邊界</td>
+</tr>
+<tr>
+<td>6</td>
+<td>四大檢查</td>
+<td>日期、科目、金額、借貸平衡</td>
+</tr>
+<tr>
+<td>7</td>
+<td>產生分類帳</td>
+<td>所有科目合併垂直排列</td>
+</tr>
+<tr>
+<td>8</td>
+<td>計算科目餘額</td>
+<td>期初＋本期＝期末</td>
+</tr>
+<tr>
+<td>9</td>
+<td>產生資產負債表</td>
+<td>✅ Phase 1 納入</td>
+</tr>
+<tr>
+<td>10</td>
+<td>產生損益表</td>
+<td>✅ Phase 1 納入</td>
+</tr>
+<tr>
+<td>11</td>
+<td>產生錯誤清單</td>
+<td>詳細中文錯誤描述</td>
+</tr>
+<tr>
+<td>12</td>
+<td>匯出 OUTPUT Excel</td>
+<td>含 INDEX 超連結</td>
+</tr>
+<tr>
+<td>13</td>
+<td>操作面板按鈕</td>
+<td>ActiveX Button 一鍵執行</td>
+</tr>
+<tr>
+<td>14</td>
+<td>執行狀態回寫</td>
+<td>結果回寫到操作面板</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-%E4%B8%8D%E5%8C%85%E5%90%ABphase-2-%E4%BB%A5%E5%BE%8C">10.2 不包含（Phase 2 以後）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>功能</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>現金流量表</td>
+<td>Phase 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>股東權益變動表</td>
+<td>Phase 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>多公司切換</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>4</td>
+<td>關帳功能</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GUI 程式視窗</td>
+<td>不需要，全在 Excel</td>
+</tr>
+<tr>
+<td>6</td>
+<td>資料庫</td>
+<td>不需要，全用 Excel</td>
+</tr>
+<tr>
+<td>7</td>
+<td>權限控管</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>8</td>
+<td>年度自動結轉</td>
+<td>Phase 2（目前手動更新期初餘額）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%E5%8D%81%E4%B8%80%E4%BD%BF%E7%94%A8%E8%80%85%E5%8F%AF%E8%87%AA%E8%A1%8C%E7%B6%AD%E8%AD%B7%E7%9A%84%E5%85%A7%E5%AE%B9">十一、使用者可自行維護的內容</h2>
+<table>
+<thead>
+<tr>
+<th>內容</th>
+<th>維護方式</th>
+<th>頻率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日記帳資料</td>
+<td>編輯 <code>帳務資料.xlsx</code> 的日記帳工作表</td>
+<td>每日/每週</td>
+</tr>
+<tr>
+<td>科目主檔</td>
+<td>編輯 <code>系統設定檔.xlsx</code> 的科目主檔工作表</td>
+<td>偶爾（新增科目時）</td>
+</tr>
+<tr>
+<td>科目對照表</td>
+<td>編輯 <code>系統設定檔.xlsx</code> 的科目對照表工作表</td>
+<td>偶爾（發現新別名時）</td>
+</tr>
+<tr>
+<td>期初餘額</td>
+<td>編輯 <code>系統設定檔.xlsx</code> 的期初餘額工作表</td>
+<td>每年度初</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用者不需維護</strong>：</p>
+<ul>
+<li>Python 程式碼</li>
+<li>傳票分組邏輯</li>
+<li>借貸平衡計算</li>
+<li>報表格式與公式</li>
+<li>超連結產生</li>
+</ul>
+<hr>
+<h2 id="%E5%8D%81%E4%BA%8C%E9%9D%9E%E5%8A%9F%E8%83%BD%E9%9C%80%E6%B1%82">十二、非功能需求</h2>
+<h3 id="121-%E6%95%88%E8%83%BD">12.1 效能</h3>
+<ul>
+<li>匯入 500 筆日記帳 + 產出完整報表：&lt; 10 秒</li>
+<li>使用者感受：按下按鈕後合理等待即可</li>
+</ul>
+<h3 id="122-%E9%83%A8%E7%BD%B2">12.2 部署</h3>
+<ul>
+<li>只需 3 個檔案放在同一資料夾：
+<ol>
+<li><code>AccountingBook.exe</code></li>
+<li><code>帳務資料.xlsx</code>（含 VBA 按鈕）</li>
+<li><code>系統設定檔.xlsx</code></li>
+</ol>
+</li>
+<li>不需安裝 Python</li>
+<li>不需安裝任何其他軟體</li>
+<li>不需網路連線</li>
+</ul>
+<h3 id="123-%E5%82%99%E4%BB%BD">12.3 備份</h3>
+<ul>
+<li>使用者自行備份資料夾即可（複製整個資料夾）</li>
+<li>程式每次執行會覆蓋 OUTPUT，不會影響原始資料</li>
+</ul>
+<hr>
+<h2 id="%E5%8D%81%E4%B8%89%E9%96%8B%E7%99%BC%E9%9A%8E%E6%AE%B5%E8%A6%8F%E5%8A%83">十三、開發階段規劃</h2>
+<pre><code class="language-mermaid"><div class="mermaid">gantt
+    title 開發階段規劃
+    dateFormat  YYYY-MM-DD
+    axisFormat  %m/%d
+
+    section Phase 1 核心功能
+    設定檔讀取模組          :p1a, 2026-03-01, 2d
+    日記帳讀取與解析        :p1b, after p1a, 2d
+    科目對照與傳票分組      :p1c, after p1b, 2d
+    四大檢查 & 錯誤清單     :p1d, after p1c, 2d
+    分類帳產生              :p1e, after p1d, 2d
+    科目餘額計算            :p1f, after p1e, 1d
+    資產負債表              :p1g, after p1f, 2d
+    損益表                  :p1h, after p1g, 1d
+    INDEX & 超連結          :p1i, after p1h, 1d
+    Excel 樣式美化          :p1j, after p1i, 1d
+    操作面板 & VBA 按鈕     :p1k, after p1j, 1d
+    PyInstaller 打包        :p1l, after p1k, 1d
+    整合測試 & 修正         :p1t, after p1l, 3d
+
+    section Phase 2 擴充
+    現金流量表              :p2a, after p1t, 3d
+    股東權益變動表          :p2b, after p2a, 2d
+    年度自動結轉            :p2c, after p2b, 2d
+</div></code></pre>
+<hr>
+<h2 id="%E5%8D%81%E5%9B%9B%E9%99%84%E9%8C%84">十四、附錄</h2>
+<h3 id="141-%E7%8F%BE%E6%9C%89%E7%A7%91%E7%9B%AE%E6%B8%85%E5%96%AE114%E5%B9%B4%E5%BA%A6-%E6%99%AF%E9%BA%97%E4%BC%81%E6%A5%AD">14.1 現有科目清單（114年度 景麗企業）</h3>
+<table>
+<thead>
+<tr>
+<th>代碼</th>
+<th>名稱</th>
+<th>類別</th>
+<th>方向</th>
+<th>期初(結轉)餘額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1111</td>
+<td>現金</td>
+<td>資產</td>
+<td>借</td>
+<td>1,798,457</td>
+</tr>
+<tr>
+<td>111200</td>
+<td>銀行存款</td>
+<td>資產</td>
+<td>借</td>
+<td>31,357,211</td>
+</tr>
+<tr>
+<td>1141</td>
+<td>預付費用</td>
+<td>資產</td>
+<td>借</td>
+<td>243</td>
+</tr>
+<tr>
+<td>1199A</td>
+<td>進項稅額</td>
+<td>資產</td>
+<td>借</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1199B</td>
+<td>應退稅額</td>
+<td>資產</td>
+<td>借</td>
+<td>787</td>
+</tr>
+<tr>
+<td>1431</td>
+<td>房屋及建築</td>
+<td>資產</td>
+<td>借</td>
+<td>1,100,000</td>
+</tr>
+<tr>
+<td>1432</td>
+<td>累計折舊-房屋及建築</td>
+<td>資產</td>
+<td>貸</td>
+<td>702,777</td>
+</tr>
+<tr>
+<td>1461</td>
+<td>辦公設備</td>
+<td>資產</td>
+<td>借</td>
+<td>1,820,906</td>
+</tr>
+<tr>
+<td>1462</td>
+<td>累計折舊-辦公設備</td>
+<td>資產</td>
+<td>貸</td>
+<td>1,812,400</td>
+</tr>
+<tr>
+<td>2124</td>
+<td>應付稅款</td>
+<td>負債</td>
+<td>貸</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3110</td>
+<td>股本</td>
+<td>權益</td>
+<td>貸</td>
+<td>5,000,000</td>
+</tr>
+<tr>
+<td>3213</td>
+<td>法定盈餘公積</td>
+<td>權益</td>
+<td>貸</td>
+<td>1,946,274</td>
+</tr>
+<tr>
+<td>4600</td>
+<td>佣金收入</td>
+<td>收入</td>
+<td>貸</td>
+<td>19,971,898</td>
+</tr>
+<tr>
+<td>8110</td>
+<td>薪資支出</td>
+<td>費用</td>
+<td>借</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8111</td>
+<td>租金支出</td>
+<td>費用</td>
+<td>借</td>
+<td>120,000</td>
+</tr>
+<tr>
+<td>8112</td>
+<td>文具用品</td>
+<td>費用</td>
+<td>借</td>
+<td>3,798</td>
+</tr>
+<tr>
+<td>8113</td>
+<td>旅費</td>
+<td>費用</td>
+<td>借</td>
+<td>25,814</td>
+</tr>
+<tr>
+<td>8114</td>
+<td>運費</td>
+<td>費用</td>
+<td>借</td>
+<td>4,304</td>
+</tr>
+<tr>
+<td>8115</td>
+<td>郵電費</td>
+<td>費用</td>
+<td>借</td>
+<td>25,187</td>
+</tr>
+<tr>
+<td>8116</td>
+<td>修繕費</td>
+<td>費用</td>
+<td>借</td>
+<td>2,600</td>
+</tr>
+<tr>
+<td>8118</td>
+<td>水電瓦斯費</td>
+<td>費用</td>
+<td>借</td>
+<td>21,035</td>
+</tr>
+<tr>
+<td>8119</td>
+<td>保險費</td>
+<td>費用</td>
+<td>借</td>
+<td>7,464</td>
+</tr>
+<tr>
+<td>8120</td>
+<td>交際費</td>
+<td>費用</td>
+<td>借</td>
+<td>809,452</td>
+</tr>
+<tr>
+<td>8128</td>
+<td>職工福利</td>
+<td>費用</td>
+<td>借</td>
+<td>46,773</td>
+</tr>
+<tr>
+<td>8130</td>
+<td>佣金支出</td>
+<td>費用</td>
+<td>借</td>
+<td>7,298,330</td>
+</tr>
+<tr>
+<td>813201</td>
+<td>包裝費</td>
+<td>費用</td>
+<td>借</td>
+<td>333</td>
+</tr>
+<tr>
+<td>813202</td>
+<td>交通費</td>
+<td>費用</td>
+<td>借</td>
+<td>42,842</td>
+</tr>
+<tr>
+<td>813203</td>
+<td>樣品費</td>
+<td>費用</td>
+<td>借</td>
+<td>64,240</td>
+</tr>
+<tr>
+<td>813205</td>
+<td>雜費</td>
+<td>費用</td>
+<td>借</td>
+<td>68,363</td>
+</tr>
+<tr>
+<td>813209</td>
+<td>雜項購置</td>
+<td>費用</td>
+<td>借</td>
+<td>58,725</td>
+</tr>
+</tbody>
+</table>
+<h3 id="142-%E8%B3%87%E7%94%A2%E8%B2%A0%E5%82%B5%E8%A1%A8%E7%A7%91%E7%9B%AE%E5%88%86%E9%A1%9E%E5%B0%8D%E7%85%A7">14.2 資產負債表科目分類對照</h3>
+<table>
+<thead>
+<tr>
+<th>報表位置</th>
+<th>科目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流動資產</td>
+<td>1111 現金</td>
+<td></td>
+</tr>
+<tr>
+<td>流動資產</td>
+<td>111200 銀行存款</td>
+<td></td>
+</tr>
+<tr>
+<td>流動資產</td>
+<td>1141 預付費用</td>
+<td></td>
+</tr>
+<tr>
+<td>流動資產</td>
+<td>1199A 進項稅額</td>
+<td></td>
+</tr>
+<tr>
+<td>流動資產</td>
+<td>1199B 應退稅額</td>
+<td></td>
+</tr>
+<tr>
+<td>不動產廠房設備</td>
+<td>1431 房屋及建築</td>
+<td></td>
+</tr>
+<tr>
+<td>不動產廠房設備</td>
+<td>1432 累計折舊-房屋及建築</td>
+<td>減項（負數表達）</td>
+</tr>
+<tr>
+<td>不動產廠房設備</td>
+<td>1461 辦公設備</td>
+<td></td>
+</tr>
+<tr>
+<td>不動產廠房設備</td>
+<td>1462 累計折舊-辦公設備</td>
+<td>減項（負數表達）</td>
+</tr>
+<tr>
+<td>流動負債</td>
+<td>2124 應付稅款</td>
+<td></td>
+</tr>
+<tr>
+<td>權益-股本</td>
+<td>3110 股本</td>
+<td></td>
+</tr>
+<tr>
+<td>權益-保留盈餘</td>
+<td>3213 法定盈餘公積</td>
+<td></td>
+</tr>
+<tr>
+<td>權益-本期損益</td>
+<td>（自動計算）</td>
+<td>收入合計 - 費用合計</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%E5%8D%81%E4%BA%94%E7%B5%90%E8%AB%96">十五、結論</h2>
+<p>本系統以 <strong>「全 Excel 操作、一鍵產出、錯誤可理解」</strong> 為最高設計原則。</p>
+<p>使用者只需要會做三件事：</p>
+<ol>
+<li><strong>在 Excel 裡打日記帳</strong></li>
+<li><strong>在 Excel 裡維護科目設定</strong></li>
+<li><strong>按一個按鈕</strong></li>
+</ol>
+<p>其餘所有事情 — 分類帳、科目餘額、資產負債表、損益表 — 全部由程式自動完成。</p>
+
+</body>
+</html>

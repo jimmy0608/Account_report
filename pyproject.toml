@@ -1,0 +1,15 @@
+[project]
+name = "accounting-book"
+version = "1.0.0"
+description = "小企業簡易帳務報表工具"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.pyinstaller]
+entry_point = "src/main.py"
